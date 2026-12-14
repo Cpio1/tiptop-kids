@@ -64,6 +64,12 @@
       transform: translate3d(6px, 8px, 0) rotate(calc(var(--r, 0deg) - 5deg));
     }
   }
+  @keyframes parents-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+  }
   @keyframes sway {
     0%,
     100% {
@@ -205,6 +211,25 @@ html.lang-pending body {
       flex-direction: column;
       justify-content: center;
       padding-block: clamp(2.5rem, 7svh, 5rem);
+    }
+  }
+
+  /* Раздел «Родителям»: компактнее по высоте, чтобы вкладка помещалась в один экран */
+  .parents-screen .section-title {
+    font-size: clamp(1.6rem, min(3.4vw, 5.4svh), 2.75rem);
+  }
+  @media (min-width: 1024px) {
+    .parents-screen {
+      padding-block: clamp(1.25rem, 3.5svh, 3rem);
+    }
+  }
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .parents-screen {
+      padding-block: clamp(1rem, 3svh, 1.5rem);
+    }
+    /* «Бейдж» дублирует пункт меню — на низких экранах прячем его ради места */
+    .parents-screen .eyebrow {
+      display: none;
     }
   }
 

@@ -4,7 +4,7 @@ export const SECTION_IDS = [
   "groups-food",
   "activities",
   "daily-life",
-  "gallery",
+  "parents",
   "documents",
   "contacts",
 ] as const;

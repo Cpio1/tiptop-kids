@@ -27,19 +27,20 @@ npm run lint       # ESLint
 | Ссылка или iframe карты 2GIS | `config/kindergarten.ts` → `map.twoGisUrl`, `map.embedUrl` |
 | Меню питания на неделю | `config/kindergarten.ts` → `weeklyMenu` |
 | Фото для главного экрана и раздела «О нас» | `config/kindergarten.ts` → `photos` |
-| Фотографии галереи | `public/gallery/` + `config/gallery.ts` |
+| Фотографии в разделе «Родителям» | `public/gallery/` + `config/parents.ts` |
 | Все тексты сайта | `locales/kz.ts` (казахский, по умолчанию), `locales/ru.ts` |
 
-### Фотографии галереи
+### Фотографии в разделе «Родителям»
+
+Раздел «Родителям» (бывшая «Галерея») показывает две фотографии в стиле Polaroid с подписями
+«Первые шаги в детском саду» и «Вместе играть веселее».
 
 1. Положите файлы в `public/gallery/` (JPG, JPEG, PNG или WebP; лучше WebP шириной до 1600 px).
-2. Добавьте их в `config/gallery.ts`:
-   ```ts
-   { src: "gallery/photo-01.webp", alt: { kz: "Топтағы ойын", ru: "Игра в группе" } },
-   ```
+2. Укажите путь в `config/parents.ts` → `parentPhotos[n].src`, например `"gallery/parents-01.webp"`.
+   Фотография должна соответствовать подписи.
 
-Галерея — это карусель, поэтому секция не растёт в высоту даже при 100 фотографиях.
-Пока список пуст, показывается заглушка.
+Пока `src: null`, вместо фото показывается иллюстрация с пометкой «Фото скоро».
+Тексты раздела — в `locales/kz.ts` и `locales/ru.ts` → `parents`.
 
 ### Дополнительные занятия
 
@@ -83,7 +84,7 @@ NEXT_PUBLIC_BASE_PATH=/repo-name npm run build
 ```
 app/            layout (метаданные, шрифты, Schema.org), страница, стили, favicon
 components/     секции сайта и общие компоненты (DecorativeShapes — векторный декор)
-config/         данные детского сада и список фотографий
+config/         данные детского сада и фотографии раздела «Родителям»
 hooks/          активный раздел, блокировка прокрутки, свайпы
 lib/            пути к файлам (basePath), форматирование, id секций
 locales/        переводы KZ и RU

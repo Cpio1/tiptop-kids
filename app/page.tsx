@@ -4,7 +4,7 @@ import { About } from "@/components/About";
 import { GroupsFood } from "@/components/GroupsFood";
 import { Activities } from "@/components/Activities";
 import { DailyLife } from "@/components/DailyLife";
-import { Gallery } from "@/components/Gallery";
+import { Parents } from "@/components/Parents";
 import { Documents } from "@/components/Documents";
 import { Contacts } from "@/components/Contacts";
 import { Footer } from "@/components/Footer";
@@ -20,7 +20,7 @@ export default function Home() {
         <GroupsFood />
         <Activities />
         <DailyLife />
-        <Gallery />
+        <Parents />
         <Documents />
         <Contacts />
       </main>
