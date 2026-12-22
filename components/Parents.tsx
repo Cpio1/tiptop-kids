@@ -30,7 +30,7 @@ export function Parents() {
   ];
 
   return (
-    <section id="parents" aria-labelledby="parents-title" className="section-screen parents-screen bg-bubble-soft">
+    <section id="parents" aria-labelledby="parents-title" className="section-screen compact-screen bg-bubble-soft">
       <Wave fill="#FFEAF1" placement="top" variant={2} />
       <div aria-hidden="true" className="bg-dots absolute inset-0 -z-20 opacity-50" />
 

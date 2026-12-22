@@ -4,8 +4,10 @@ import { useState } from "react";
 import { m } from "framer-motion";
 import { Clock, Info } from "lucide-react";
 import { kindergarten } from "@/config/kindergarten";
+import { dayPhotos } from "@/config/photos";
 import { fill } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
+import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 import { Cloud, Deco, PALETTE, Sparkle, Star, Wave, type PaletteColor } from "./DecorativeShapes";
 
@@ -30,10 +32,10 @@ export function DailyLife() {
     <section
       id="daily-life"
       aria-labelledby="daily-life-title"
-      className="section-screen bg-gradient-to-b from-sky-soft via-[#E9F7F6] to-mint-soft"
+      className="section-screen compact-screen bg-gradient-to-b from-sky-soft via-[#E9F7F6] to-mint-soft"
     >
       <Wave fill="#DCF2FD" placement="top" variant={1} />
-      <Cloud className="absolute left-[4%] top-[8%] -z-10 hidden w-32 deco-float md:block" />
+      <Cloud className="absolute left-[4%] top-[8%] -z-10 hidden w-32 deco-float md:block short:left-[46%] short:top-[2%]" />
       <Cloud className="absolute right-[8%] top-[20%] -z-10 hidden w-24 md:block deco-float-alt" fill="#FFF9EE" />
       <Deco name="kite" size={96} rotate={14} float="slow" className="absolute right-[3%] top-[4%] -z-10 hidden w-16 lg:block" />
       <Deco name="butterfly" size={96} float="alt" className="absolute bottom-[8%] left-[4%] -z-10 hidden w-12 md:block" />
@@ -50,7 +52,7 @@ export function DailyLife() {
         </div>
 
         {/* Дорожка */}
-        <div className="relative mt-10 lg:mt-[clamp(2.5rem,8svh,4.5rem)] short:mt-8">
+        <div className="relative mt-10 lg:mt-[clamp(2.5rem,8svh,4.5rem)] short:mt-6">
           {/* Волнистая пунктирная линия (десктоп) */}
           <svg
             aria-hidden="true"
@@ -88,7 +90,7 @@ export function DailyLife() {
                     <m.span
                       animate={{ scale: selected ? 1.08 : 1, rotate: selected ? -4 : 0 }}
                       transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                      className="relative grid h-[3.8rem] w-[3.8rem] shrink-0 place-items-center rounded-full border-[3px] border-ink shadow-[0_4px_0_0_var(--color-ink)] lg:h-[clamp(5rem,13svh,6.5rem)] lg:w-[clamp(5rem,13svh,6.5rem)]"
+                      className="relative grid h-[3.8rem] w-[3.8rem] shrink-0 place-items-center rounded-full border-[3px] border-ink shadow-[0_4px_0_0_var(--color-ink)] lg:h-[clamp(5rem,13svh,6.5rem)] lg:w-[clamp(5rem,13svh,6.5rem)] short:h-[11svh] short:w-[11svh]"
                       style={{ background: PALETTE[stop.color].left }}
                     >
                       <Deco name={stop.icon} size={96} className="w-[64%] transition-transform duration-300 group-hover:scale-110" />
@@ -115,10 +117,32 @@ export function DailyLife() {
           </ol>
         </div>
 
-        <p className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border-2 border-dashed border-ink/35 bg-white/60 p-3 text-sm font-semibold text-ink-soft lg:mt-[clamp(2rem,6svh,3.5rem)] short:mt-6" data-reveal>
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-sky-deep" aria-hidden="true" />
-          {t.dailyLife.note}
-        </p>
+        <div className="mt-8 grid gap-5 lg:mt-[clamp(1rem,3svh,3rem)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+          <p className="flex max-w-3xl items-start gap-3 rounded-2xl border-2 border-dashed border-ink/35 bg-white/60 p-3 text-sm font-semibold text-ink-soft" data-reveal>
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-sky-deep" aria-hidden="true" />
+            {t.dailyLife.note}
+          </p>
+
+          {/* Фотографии: на телефоне листаются пальцем, на компьютере стоят в ряд */}
+          <ul
+            aria-label={t.photos.dayLabel}
+            className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 py-3 lg:mx-0 lg:gap-4 lg:overflow-visible lg:p-0"
+            data-reveal
+          >
+            {dayPhotos.map((photo, i) => (
+              <li key={photo.src} className="shrink-0 snap-center">
+                <figure
+                  className={`rounded-2xl border-2 border-ink bg-white p-1.5 shadow-[0_4px_0_0_var(--color-ink)] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-0 ${i % 2 ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}
+                >
+                  <Photo photo={photo} alt={t.photos.day[i].alt} className="h-52 w-auto max-w-none rounded-xl lg:h-[clamp(6rem,16.5svh,13rem)] short:h-[14svh]" />
+                  <figcaption className="mt-1 w-0 min-w-full text-center font-display text-[0.8rem] font-bold leading-tight">
+                    {t.photos.day[i].caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <Star color="sun" className="absolute bottom-[12%] right-[6%] -z-10 hidden w-10 md:block" />
     </section>

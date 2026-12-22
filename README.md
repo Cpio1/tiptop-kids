@@ -26,21 +26,17 @@ npm run lint       # ESLint
 | Ссылка на документы (Google Drive, Облако Mail.ru и т. п.) | `config/kindergarten.ts` → `documentsUrl` |
 | Ссылка или iframe карты 2GIS | `config/kindergarten.ts` → `map.twoGisUrl`, `map.embedUrl` |
 | Меню питания на неделю | `config/kindergarten.ts` → `weeklyMenu` |
-| Фото для главного экрана и раздела «О нас» | `config/kindergarten.ts` → `photos` |
-| Фотографии в разделе «Родителям» | `public/gallery/` + `config/parents.ts` |
+| Фотографии на сайте (кроме раздела «Родителям») | `public/images/` + `config/photos.ts` |
+| Фотографии в разделе «Родителям» | `public/images/` + `config/parents.ts` |
 | Все тексты сайта | `locales/kz.ts` (казахский, по умолчанию), `locales/ru.ts` |
 
 ### Фотографии в разделе «Родителям»
 
-Раздел «Родителям» (бывшая «Галерея») показывает две фотографии в стиле Polaroid с подписями
-«Первые шаги в детском саду» и «Вместе играть веселее».
+Раздел «Родителям» показывает две фотографии в стиле Polaroid.
 
-1. Положите файлы в `public/gallery/` (JPG, JPEG, PNG или WebP; лучше WebP шириной до 1600 px).
-2. Укажите путь в `config/parents.ts` → `parentPhotos[n].src`, например `"gallery/parents-01.webp"`.
-   Фотография должна соответствовать подписи.
-
-Пока `src: null`, вместо фото показывается иллюстрация с пометкой «Фото скоро».
-Тексты раздела — в `locales/kz.ts` и `locales/ru.ts` → `parents`.
+1. Положите файлы в `public/images/` (WebP, пропорции 4:3, ширина около 900 px).
+2. Укажите путь и размеры в `config/parents.ts`.
+3. Подпись и alt-текст — в `locales/kz.ts` и `locales/ru.ts` → `parents.photos.items`.
 
 ### Дополнительные занятия
 
@@ -88,7 +84,7 @@ config/         данные детского сада и фотографии �
 hooks/          активный раздел, блокировка прокрутки, свайпы
 lib/            пути к файлам (basePath), форматирование, id секций
 locales/        переводы KZ и RU
-public/         decorations/ (иллюстрации), gallery/, images/, icons/
+public/         decorations/ (иллюстрации), images/ (фотографии), icons/
 ```
 
 ## Иллюстрации и лицензии
@@ -98,6 +94,6 @@ public/         decorations/ (иллюстрации), gallery/, images/, icons/
 - Значки WhatsApp и TikTok — glyph из [Simple Icons](https://simpleicons.org/) (CC0).
 - Кубики, звёзды, облака, волны, радуга, папки и схема карты нарисованы в коде (SVG и CSS).
 
-Фотографий детского сада на сайте пока нет. Места под них подготовлены и подписаны.
+Фотографии детского сада лежат в `public/images/` (WebP). Исходники — в `photos-original/`, на сайт они не попадают.
 Схема в блоке карты декоративная: это не настоящая карта местности. Точное расположение
 открывается кнопкой «Открыть в 2GIS».

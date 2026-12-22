@@ -4,8 +4,10 @@ import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 
 import { AnimatePresence, m } from "framer-motion";
 import { CalendarDays, Smile, Users, Utensils } from "lucide-react";
 import { kindergarten } from "@/config/kindergarten";
+import { sitePhotos } from "@/config/photos";
 import { fill, plural } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
+import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 import { Cloud, Deco, Dot, Sparkle, Star, ToyCube, Triangle, Wave } from "./DecorativeShapes";
 
@@ -194,9 +196,14 @@ function GroupsPanel() {
         })}
       </ul>
 
-      {/* Итог */}
-      <div className="card-toy relative flex flex-col justify-center gap-3 overflow-hidden rounded-[1.75rem] bg-white p-5 lg:w-72">
-        <Deco name="teddy_bear" size={96} className="absolute -bottom-3 -right-3 w-20 opacity-95" />
+      {/* Фото и итог */}
+      <div className="card-toy relative flex flex-col justify-center gap-3 overflow-hidden rounded-[1.75rem] bg-white p-4 sm:flex-row sm:items-center sm:gap-6 lg:w-72 lg:p-3.5 lg:flex-col lg:items-stretch lg:gap-3">
+        <Deco name="teddy_bear" size={96} className="absolute -bottom-3 -right-3 w-16 opacity-95" />
+        <figure className="sm:w-1/2 lg:w-full">
+          <Photo photo={sitePhotos.groups} alt={t.photos.groups.alt} className="h-auto w-full rounded-[1.1rem] border-2 border-ink" />
+          <figcaption className="mt-1.5 text-center text-sm font-bold leading-tight text-ink-soft">{t.photos.groups.caption}</figcaption>
+        </figure>
+        <div className="grid gap-3 lg:gap-2">
         <p className="flex items-center gap-3 font-display text-xl font-extrabold leading-tight">
           <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink bg-tangerine">
             <Users className="h-5 w-5" strokeWidth={2.4} />
@@ -209,6 +216,7 @@ function GroupsPanel() {
           </span>
           {g.age}
         </p>
+        </div>
       </div>
     </div>
   );

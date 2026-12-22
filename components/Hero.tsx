@@ -3,11 +3,12 @@
 import { m } from "framer-motion";
 import { ArrowDown, Blocks, Languages, Smile, Users } from "lucide-react";
 import { kindergarten, whatsappLink } from "@/config/kindergarten";
-import { asset } from "@/lib/assets";
+import { sitePhotos } from "@/config/photos";
 import { plural } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
 import { WhatsAppIcon } from "./BrandIcons";
-import { Cloud, Deco, Dot, RainbowArc, Sparkle, Squiggle, Star, ToyCube, Triangle } from "./DecorativeShapes";
+import { Photo } from "./Photo";
+import { Deco, Dot, RainbowArc, Sparkle, Squiggle, Star, ToyCube, Triangle } from "./DecorativeShapes";
 
 const BRAND = "«ТірТор»";
 const BRAND_COLORS = ["#E2622A", "#2A9BD3", "#7B5BE0", "#25A26B", "#E0487A", "#D89A00"];
@@ -110,7 +111,7 @@ export function Hero() {
         </div>
 
         {/* Правая часть: композиция из игрушек */}
-        <HeroArt label={t.hero.artLabel} />
+        <HeroArt alt={t.photos.hero.alt} />
       </div>
 
       {/* Статистика */}
@@ -143,35 +144,23 @@ export function Hero() {
   );
 }
 
-function HeroArt({ label }: { label: string }) {
-  const photo = kindergarten.photos.hero;
+function HeroArt({ alt }: { alt: string }) {
   return (
     <div
-      role="img"
-      aria-label={label}
       className="relative mx-auto aspect-[1/0.92] w-full max-w-[min(92vw,420px)] sm:max-w-[460px] lg:max-w-[min(100%,calc((100svh-var(--header-h)-170px)*1.08))]"
     >
       {/* Радуга за аркой */}
       <RainbowArc className="absolute left-[8%] top-[2%] w-[84%]" />
 
-      {/* Арка-окно (место под будущую фотографию) */}
+      {/* Арка-окно с фотографией входа в детский сад */}
       <m.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="absolute bottom-[6%] left-[20%] h-[72%] w-[60%] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border-[3px] border-ink bg-gradient-to-b from-sky-soft to-mint-soft shadow-[0_6px_0_0_var(--color-ink)]"
       >
-        {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={asset(photo)} alt="" className="h-full w-full object-cover" fetchPriority="high" />
-        ) : (
-          <>
-            <Cloud className="absolute left-[6%] top-[18%] w-[34%] deco-float" />
-            <Cloud className="absolute right-[4%] top-[34%] w-[26%] deco-float-alt" fill="#FFF9EE" />
-            <div className="absolute inset-x-0 bottom-0 h-[26%] rounded-t-[50%] border-t-[3px] border-ink bg-mint" />
-            <Deco name="teddy_bear" size={192} eager className="absolute bottom-[6%] left-1/2 w-[62%] -translate-x-1/2 drop-shadow-[0_8px_10px_rgba(41,51,77,0.25)]" />
-          </>
-        )}
+        {/* Вертикальное фото: в кадре остаются крыша, вывеска и ступени */}
+        <Photo photo={sitePhotos.hero} alt={alt} eager className="h-full w-full object-cover object-[50%_28%]" />
       </m.div>
 
       {/* Кубики: наклоняются при наведении и «сплющиваются» при нажатии */}

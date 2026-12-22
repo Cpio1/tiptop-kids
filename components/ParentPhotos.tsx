@@ -1,9 +1,9 @@
 "use client";
 
 import { parentPhotos } from "@/config/parents";
-import { asset } from "@/lib/assets";
 import { useLanguage } from "./providers/LanguageProvider";
-import { Deco, Sparkle, Star } from "./DecorativeShapes";
+import { Photo } from "./Photo";
+import { Sparkle, Star } from "./DecorativeShapes";
 
 const TILT = ["-rotate-[4deg]", "rotate-[3.5deg]"];
 const TAPE = ["bg-sun/80 -rotate-[6deg]", "bg-sky/75 rotate-[5deg]"];
@@ -28,7 +28,7 @@ export function ParentPhotos() {
         className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 pt-4 lg:mx-0 lg:snap-none lg:flex-col lg:overflow-visible lg:p-0 lg:pt-2"
       >
         {parentPhotos.map((photo, i) => {
-          const caption = p.captions[i] ?? "";
+          const { alt, caption } = p.items[i];
           return (
             <li
               key={i}
@@ -43,29 +43,7 @@ export function ParentPhotos() {
                   className={`absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rounded-sm ring-1 ring-ink/15 ${TAPE[i % 2]}`}
                 />
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                  {photo.src ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={asset(photo.src)}
-                      alt={caption}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className={`absolute inset-0 grid place-items-center bg-gradient-to-br ${photo.placeholder.bg}`}>
-                      <div aria-hidden="true" className="bg-dots absolute inset-0" />
-                      <Deco
-                        name={photo.placeholder.main}
-                        size={128}
-                        className="relative w-[42%] drop-shadow-[0_6px_6px_rgba(41,51,77,0.2)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
-                      />
-                      <Deco name={photo.placeholder.extra} size={64} rotate={12} className="absolute right-[9%] top-[9%] w-[20%]" />
-                      <span className="absolute bottom-2 left-2 rounded-full border-[1.5px] border-ink/60 bg-white/90 px-2 py-0.5 text-[0.7rem] font-bold text-ink-soft">
-                        {t.common.photoSoon}
-                      </span>
-                    </div>
-                  )}
+                  <Photo photo={photo} alt={alt} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                 </div>
                 <figcaption className="mt-2 text-center font-display text-[0.9rem] font-bold leading-tight text-ink short:mt-1.5 short:text-[0.82rem]">
                   {caption}

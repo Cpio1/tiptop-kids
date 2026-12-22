@@ -133,12 +133,6 @@ export const kindergarten = {
    */
   documentsUrl: "https://drive.google.com/drive/folders/1KWPNzkX0I5FDDy2oYHw8QOUuNWG-9Kgw?usp=drive_link",
 
-  /** Фотографии для главного экрана и раздела «О нас» (путь внутри public/), пока не предоставлены. */
-  photos: {
-    hero: null as string | null,
-    about: null as string | null,
-  },
-
   map: {
     /** Поисковый запрос для 2GIS, пока нет точной ссылки на карточку организации. */
     searchQuery:

@@ -214,21 +214,21 @@ html.lang-pending body {
     }
   }
 
-  /* Раздел «Родителям»: компактнее по высоте, чтобы вкладка помещалась в один экран */
-  .parents-screen .section-title {
+  /* Насыщенные разделы («Наш день», «Родителям», «Контакты»): компактнее, чтобы помещались в один экран */
+  .compact-screen .section-title {
     font-size: clamp(1.6rem, min(3.4vw, 5.4svh), 2.75rem);
   }
   @media (min-width: 1024px) {
-    .parents-screen {
+    .compact-screen {
       padding-block: clamp(1.25rem, 3.5svh, 3rem);
     }
   }
   @media (min-width: 1024px) and (max-height: 820px) {
-    .parents-screen {
+    .compact-screen {
       padding-block: clamp(1rem, 3svh, 1.5rem);
     }
     /* «Бейдж» дублирует пункт меню — на низких экранах прячем его ради места */
-    .parents-screen .eyebrow {
+    .compact-screen .eyebrow {
       display: none;
     }
   }

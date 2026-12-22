@@ -3,9 +3,10 @@
 import { m } from "framer-motion";
 import { Blocks, Languages, MessageCircle, PersonStanding, Users, Utensils } from "lucide-react";
 import { kindergarten } from "@/config/kindergarten";
-import { asset } from "@/lib/assets";
+import { sitePhotos } from "@/config/photos";
 import { plural } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
+import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 import { Arch, Cloud, Deco, Ring, Sparkle, Squiggle, Star, Wave } from "./DecorativeShapes";
 
@@ -35,7 +36,7 @@ export function About() {
       <Squiggle color="#FF9B64" className="absolute right-[30%] top-[8%] -z-10 hidden w-24 lg:block" />
 
       <div className="container-page grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-        {/* Фото (или место под фото) */}
+        {/* Фото */}
         <div className="relative mx-auto w-full max-w-[min(78vw,340px)] sm:max-w-[400px] lg:max-w-[min(100%,calc((100svh-var(--header-h))*0.62))]" data-reveal="left">
           <Arch color="lilac" className="absolute -left-[10%] -top-[8%] w-[36%] -rotate-12" />
           <Star color="sun" className="absolute -right-[6%] -top-[6%] z-20 w-[16%] animate-[var(--animate-sway)]" />
@@ -45,22 +46,8 @@ export function About() {
           >
             {/* «Скотч» */}
             <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-24 -translate-x-1/2 rotate-[4deg] rounded-md bg-sun/80 ring-2 ring-ink/20" />
-            <div className="relative aspect-[4/3.6] overflow-hidden rounded-[1.4rem] bg-gradient-to-br from-bubble-soft via-cream to-sky-soft">
-              {kindergarten.photos.about ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={asset(kindergarten.photos.about)} alt={t.about.title} loading="lazy" className="h-full w-full object-cover" />
-              ) : (
-                <div className="absolute inset-0 grid place-items-center p-4 text-center">
-                  <div className="bg-dots absolute inset-0" aria-hidden="true" />
-                  <Deco name="house" size={192} className="relative w-[46%] drop-shadow-[0_8px_8px_rgba(41,51,77,0.2)]" />
-                  <Deco name="seedling" size={96} className="absolute bottom-[8%] left-[10%] w-[14%]" />
-                  <Deco name="butterfly" size={96} float="alt" className="absolute right-[10%] top-[10%] w-[15%]" />
-                </div>
-              )}
-            </div>
-            {!kindergarten.photos.about && (
-              <figcaption className="mt-3 px-2 text-center text-sm font-bold text-ink-soft">{t.about.photoPlaceholder}</figcaption>
-            )}
+            <Photo photo={sitePhotos.about} alt={t.photos.about.alt} className="h-auto w-full rounded-[1.4rem]" />
+            <figcaption className="mt-3 px-2 text-center font-display font-bold leading-tight">{t.photos.about.caption}</figcaption>
           </m.figure>
           <Deco name="crayon" size={96} rotate={-35} className="absolute -bottom-[6%] -right-[8%] z-20 w-[22%]" />
           <Sparkle color="#B7A0F8" className="absolute -bottom-[4%] left-[4%] z-20 w-[9%]" />

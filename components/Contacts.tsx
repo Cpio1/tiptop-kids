@@ -39,7 +39,7 @@ export function Contacts() {
   const { open, close } = kindergarten.hours;
 
   return (
-    <section id="contacts" aria-labelledby="contacts-title" className="section-screen bg-cream">
+    <section id="contacts" aria-labelledby="contacts-title" className="section-screen compact-screen bg-cream">
       <Wave fill="#FFF9EE" placement="top" variant={1} />
       <div aria-hidden="true" className="bg-dots absolute inset-0 -z-20 opacity-60" />
       <div aria-hidden="true" className="absolute -left-32 top-24 -z-10 h-72 w-72 rounded-full bg-sky-soft" />
@@ -139,57 +139,58 @@ export function Contacts() {
             </div>
           </div>
 
-          {/* Карта */}
-          <div className="card-toy relative flex min-h-0 flex-col overflow-hidden rounded-[2rem] bg-white" data-reveal="right">
-            <div className="relative h-56 sm:h-72 lg:h-auto lg:flex-1 lg:min-h-[14rem]">
-              {kindergarten.map.embedUrl ? (
-                <iframe
-                  src={kindergarten.map.embedUrl}
-                  title={c.mapFrameTitle}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full border-0"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              ) : (
-                <MapIllustration label={c.mapTitle} />
-              )}
+          {/* Карта и призыв к действию */}
+          <div className="flex flex-col gap-8 lg:gap-5">
+            <div className="card-toy relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2rem] bg-white" data-reveal="right">
+              <div className="relative h-56 sm:h-72 lg:h-auto lg:flex-1 lg:min-h-[10rem]">
+                {kindergarten.map.embedUrl ? (
+                  <iframe
+                    src={kindergarten.map.embedUrl}
+                    title={c.mapFrameTitle}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full border-0"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                ) : (
+                  <MapIllustration label={c.mapTitle} />
+                )}
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-sky-soft p-4">
+                <p className="flex items-center gap-2 font-display font-bold">
+                  <MapPin className="h-5 w-5 text-bubble-deep" aria-hidden="true" />
+                  {c.mapTitle}
+                </p>
+                <a href={twoGisLink()} target="_blank" rel="noopener noreferrer" className="btn-toy min-h-10 bg-mint px-4 py-2 text-[0.95rem] text-ink">
+                  {c.mapOpen}
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only"> {t.common.newTab}</span>
+                </a>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-sky-soft p-4">
-              <p className="flex items-center gap-2 font-display font-bold">
-                <MapPin className="h-5 w-5 text-bubble-deep" aria-hidden="true" />
-                {c.mapTitle}
-              </p>
-              <a href={twoGisLink()} target="_blank" rel="noopener noreferrer" className="btn-toy min-h-10 bg-mint px-4 py-2 text-[0.95rem] text-ink">
-                {c.mapOpen}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only"> {t.common.newTab}</span>
-              </a>
-            </div>
-          </div>
-        </div>
 
-        {/* Призыв к действию */}
-        <div
-          className="card-toy relative mt-8 overflow-hidden rounded-[2rem] bg-tangerine px-5 py-7 text-center sm:px-10 lg:mt-6 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:py-6 lg:text-left"
-          data-reveal
-        >
-          <RainbowArc className="absolute -bottom-6 -left-8 w-40 opacity-50" />
-          <Deco name="balloon" size={96} float="slow" className="absolute -top-2 right-3 w-10 sm:w-12 lg:right-[30%] lg:top-auto lg:-bottom-1" />
-          <Sparkle color="#FFF9EE" className="absolute left-6 top-4 w-6" />
-          <div className="relative">
-            <p className="font-display text-[clamp(1.3rem,2.4vw,2rem)] font-extrabold leading-tight">{c.ctaTitle}</p>
-            <p className="mt-2 font-semibold">{c.ctaText}</p>
+            <div
+              className="card-toy relative overflow-hidden rounded-[2rem] bg-tangerine px-5 py-7 text-center sm:px-10 lg:px-6 lg:py-4"
+              data-reveal
+            >
+              <RainbowArc className="absolute -bottom-6 -left-8 w-40 opacity-50" />
+              <Deco name="balloon" size={96} float="slow" className="absolute -top-2 right-3 w-10 sm:w-12 lg:top-auto lg:bottom-2" />
+              <Sparkle color="#FFF9EE" className="absolute left-6 top-4 w-6 lg:left-2 lg:top-2" />
+              <div className="relative">
+                <p className="font-display text-[clamp(1.3rem,2.4vw,2rem)] lg:text-[clamp(1.2rem,min(1.7vw,3svh),1.6rem)] font-extrabold leading-tight">{c.ctaTitle}</p>
+                <p className="mt-2 font-semibold lg:mt-1">{c.ctaText}</p>
+              </div>
+              <m.a
+                href={whatsappLink(0, t.whatsapp.message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ rotate: -2 }}
+                className="btn-toy relative mt-5 shrink-0 bg-sun text-ink lg:mt-3"
+              >
+                <WhatsAppIcon className="h-5 w-5 text-wa-deep" />
+                {c.ctaButton}
+              </m.a>
+            </div>
           </div>
-          <m.a
-            href={whatsappLink(0, t.whatsapp.message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ rotate: -2 }}
-            className="btn-toy relative mt-5 shrink-0 bg-sun text-ink lg:mt-0"
-          >
-            <WhatsAppIcon className="h-5 w-5 text-wa-deep" />
-            {c.ctaButton}
-          </m.a>
         </div>
       </div>
     </section>
