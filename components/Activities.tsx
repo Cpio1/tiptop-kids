@@ -50,17 +50,17 @@ export function Activities() {
   };
 
   return (
-    <section id="activities" aria-labelledby="activities-title" className="section-screen bg-sun-soft">
+    <section id="activities" aria-labelledby="activities-title" className="section-screen bg-sun-soft max-lg:py-6">
       <Wave fill="#FFF1C4" placement="top" variant={3} />
       <div aria-hidden="true" className="bg-grid-paper absolute inset-0 -z-20 opacity-60" />
       <Deco name="pencil" size={96} rotate={40} float="alt" className="absolute left-[2%] bottom-[8%] -z-10 hidden w-16 md:block" />
       <Ring color="bubble" className="absolute right-[4%] top-[10%] -z-10 w-12" />
       <Squiggle color="#83DFB5" className="absolute left-[40%] top-[6%] -z-10 hidden w-28 lg:block" />
 
-      <div className="container-page grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+      <div className="container-page grid items-center gap-4 sm:gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div>
           <SectionHeading id="activities-title" eyebrow={t.activities.eyebrow} title={t.activities.title} color="tangerine" />
-          <p className="mt-4 font-bold text-ink-soft short:mt-3" data-reveal>
+          <p className="mt-2 font-bold text-ink-soft lg:mt-3 short:mt-2" data-reveal>
             {t.activities.hint}
           </p>
 
@@ -68,7 +68,7 @@ export function Activities() {
             role="tablist"
             aria-orientation="vertical"
             aria-label={t.activities.hint}
-            className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-1"
+            className="mt-2 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-1 short:gap-2"
           >
             {enabledActivities.map((a, i) => {
               const Icon = ICONS[a.id];
@@ -89,17 +89,17 @@ export function Activities() {
                   onKeyDown={(e) => onKeyDown(e, i)}
                   whileHover={{ x: selected ? 0 : 4 }}
                   whileTap={{ scale: 0.97 }}
-                  className="card-toy group flex min-h-16 items-center gap-3 rounded-[1.4rem] p-3 text-left transition-colors duration-200 lg:p-4"
+                  className="card-toy group flex min-h-12 items-center gap-3 rounded-[1.1rem] px-3 py-1.5 text-left transition-colors duration-200 max-lg:last:odd:col-span-2 max-sm:last:odd:justify-center sm:min-h-16 sm:rounded-[1.4rem] sm:p-3 short:min-h-14 short:py-1.5"
                   style={{ background: selected ? PALETTE[a.color].left : "#fff" }}
                 >
                   <span
                     aria-hidden="true"
-                    className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink transition-transform duration-300 group-hover:-rotate-6 sm:grid lg:h-12 lg:w-12"
+                    className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink transition-transform duration-300 group-hover:-rotate-6 sm:grid short:h-10 short:w-10"
                     style={{ background: selected ? "#fff" : PALETTE[a.color].soft }}
                   >
                     <Icon className="h-6 w-6" strokeWidth={2.4} />
                   </span>
-                  <span className="font-display text-[0.98rem] font-bold leading-tight sm:text-lg">
+                  <span className="font-display text-[0.875rem] font-bold leading-tight sm:text-[1.05rem]">
                     {t.activities.items[a.id].title}
                   </span>
                 </m.button>
@@ -123,21 +123,21 @@ export function Activities() {
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               exit={{ opacity: 0, y: -18, rotate: -1.5 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="card-toy relative grid min-h-[30rem] overflow-hidden rounded-[2.25rem] sm:min-h-0 sm:grid-cols-[1fr_1fr] lg:min-h-[clamp(22rem,56svh,28rem)]"
+              className="card-toy relative grid min-h-[20rem] content-center overflow-hidden rounded-[2.25rem] sm:min-h-0 sm:content-stretch sm:grid-cols-[1fr_1fr] lg:min-h-[clamp(22rem,56svh,28rem)]"
               style={{ background: colors.left }}
             >
               <div aria-hidden="true" className="bg-dots absolute inset-0 opacity-50" />
-              <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8">
-                <h3 className="text-[clamp(1.5rem,min(2.6vw,4.4svh),2.2rem)] font-extrabold">{item.title}</h3>
-                <p className="mt-3 text-[1.02rem] font-semibold leading-relaxed">{item.text}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
+              <div className="relative z-10 flex flex-col justify-center p-4 sm:p-8">
+                <h3 className="text-[clamp(1.3rem,min(2.6vw,4.4svh),2.2rem)] font-extrabold">{item.title}</h3>
+                <p className="mt-2 text-[0.98rem] font-semibold leading-snug sm:mt-3 sm:text-[1.02rem] sm:leading-relaxed">{item.text}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
                   {item.tags.map((tag, i) => (
                     <m.li
                       key={tag}
                       initial={{ opacity: 0, scale: 0.7 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: 0.12 + i * 0.05, type: "spring", stiffness: 420, damping: 20 }}
-                      className="rounded-full border-2 border-ink bg-white px-3 py-1 text-sm font-extrabold"
+                      className="rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-[0.8rem] font-extrabold sm:px-3 sm:py-1 sm:text-sm"
                     >
                       {tag}
                     </m.li>
@@ -146,7 +146,7 @@ export function Activities() {
               </div>
 
               {photos && photoText ? (
-              <figure className="relative z-10 flex flex-col justify-center gap-3 px-6 pb-6 sm:py-6 sm:pl-0 sm:pr-7">
+              <figure className="relative z-10 flex flex-row flex-wrap items-center justify-center gap-2 px-4 pb-4 sm:flex-col sm:flex-nowrap sm:gap-3 sm:py-6 sm:pl-0 sm:pr-7">
                 {photos.map((photo, i) => (
                   <m.div
                     key={photo.src}
@@ -154,21 +154,21 @@ export function Activities() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{ delay: 0.05 + i * 0.07, type: "spring", stiffness: 260, damping: 22 }}
                     whileHover={{ scale: 1.03, rotate: i % 2 ? 1 : -1 }}
-                    className="relative mx-auto w-fit overflow-hidden rounded-[1.25rem] border-[3px] border-ink bg-white"
+                    className="relative w-fit max-w-[48%] overflow-hidden rounded-[1.25rem] border-[3px] border-ink bg-white sm:max-w-full"
                   >
                     <Photo
                       photo={photo}
                       alt={photoText.alts[i] ?? ""}
-                      className={`h-auto w-auto max-w-full ${photos.length > 1 ? "lg:max-h-[24svh]" : "lg:max-h-[46svh]"}`}
+                      className={`h-auto w-auto max-w-full ${photos.length > 1 ? "lg:max-h-[24svh]" : "max-sm:max-h-[6.75rem] lg:max-h-[46svh]"}`}
                     />
                   </m.div>
                 ))}
-                <figcaption className="px-9 text-center font-display text-[0.95rem] font-bold leading-tight">{photoText.caption}</figcaption>
+                <figcaption className={`px-9 text-center font-display text-[0.95rem] font-bold leading-tight sm:w-full ${photos.length > 1 ? "w-full" : "max-sm:flex-1 max-sm:pl-2 max-sm:text-left"}`}>{photoText.caption}</figcaption>
                 <Deco name={active.illustrations[0]} size={96} float="slow" className="absolute bottom-2 right-2 w-12" />
-                <Star color="sun" className="absolute right-2 top-2 w-9 rotate-12" />
+                <Star color={active.color === "sun" ? "bubble" : "sun"} className="absolute right-2 top-2 w-9 rotate-12 max-sm:-top-3 max-sm:w-7" />
               </figure>
               ) : (
-              <div className="relative min-h-56 sm:min-h-0" aria-hidden="true">
+              <div className="relative mx-auto mb-4 h-36 w-56 sm:m-0 sm:h-auto sm:w-auto" aria-hidden="true">
                 <div className="absolute inset-[8%] rounded-full border-[3px] border-dashed border-ink/25" />
                 <div className="absolute inset-[22%] rounded-full bg-white/70" />
                 {active.illustrations.map((name, i) => (

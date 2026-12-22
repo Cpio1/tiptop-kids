@@ -85,9 +85,8 @@ export const kindergarten = {
   weeklyMenu: null as MealDay[] | null,
 
   /**
-   * Развивающие занятия. Подтверждены: логопедия и гимнастика.
-   * Остальные — предложения для будущей программы (enabled: false).
-   * Чтобы показать направление на сайте, поставьте enabled: true.
+   * Развивающие занятия. На сайте показываются направления с enabled: true;
+   * чтобы скрыть направление, поставьте enabled: false.
    */
   activities: [
     {
@@ -106,22 +105,22 @@ export const kindergarten = {
     },
     {
       id: "creativity",
-      enabled: false,
-      confirmed: false,
+      enabled: true,
+      confirmed: true,
       color: "sun",
       illustrations: ["artist_palette", "crayon", "pencil", "straight_ruler"],
     },
     {
       id: "music",
-      enabled: false,
-      confirmed: false,
+      enabled: true,
+      confirmed: true,
       color: "lilac",
       illustrations: ["musical_notes", "party_popper", "balloon", "kite"],
     },
     {
       id: "logic",
-      enabled: false,
-      confirmed: false,
+      enabled: true,
+      confirmed: true,
       color: "sky",
       illustrations: ["puzzle_piece", "abacus", "ringed_planet", "rocket"],
     },

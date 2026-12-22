@@ -24,6 +24,22 @@ export const activityPhotos = {
     { src: "images/activity-gymnastics-1.webp", width: 1100, height: 619 },
     { src: "images/activity-gymnastics-2.webp", width: 1000, height: 750 },
   ],
+  // Ниже — стоковые фото (не снимки детского сада), лицензия Unsplash: https://unsplash.com/license
+  // creativity: Julietta Watson (https://unsplash.com/photos/1VT2qoBtc-k), Anna Kolosyuk (https://unsplash.com/photos/D5nh6mCW52c)
+  // music: Le Tia (https://unsplash.com/photos/9De-3zM8VY8), Eric Prouzet (https://unsplash.com/photos/aAmru_r8e8Y)
+  // logic: Michał Bożek (https://unsplash.com/photos/RcxR1aLw8X0), Anna Mysłowska-Kiczek (https://unsplash.com/photos/VREYTFaCNPk)
+  creativity: [
+    { src: "images/activity-creativity-1.webp", width: 900, height: 600 },
+    { src: "images/activity-creativity-2.webp", width: 900, height: 600 },
+  ],
+  music: [
+    { src: "images/activity-music-1.webp", width: 900, height: 600 },
+    { src: "images/activity-music-2.webp", width: 900, height: 600 },
+  ],
+  logic: [
+    { src: "images/activity-logic-1.webp", width: 900, height: 600 },
+    { src: "images/activity-logic-2.webp", width: 900, height: 600 },
+  ],
 } satisfies Record<string, SitePhoto[]>;
 
 /** Раздел «Наш день»; порядок совпадает с locales → photos.day */
