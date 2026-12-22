@@ -128,10 +128,10 @@ export const kindergarten = {
   ] satisfies ActivityConfig[],
 
   /**
-   * Общая ссылка на документы (Google Drive, Облако Mail.ru и т. п.).
-   * Пока ссылки нет — null, кнопка «Посмотреть документы» неактивна.
+   * Общая ссылка на папку с документами (Google Drive).
+   * Папка должна быть открыта для всех, у кого есть ссылка.
    */
-  documentsUrl: null as string | null,
+  documentsUrl: "https://drive.google.com/drive/folders/1KWPNzkX0I5FDDy2oYHw8QOUuNWG-9Kgw?usp=drive_link",
 
   /** Фотографии для главного экрана и раздела «О нас» (путь внутри public/), пока не предоставлены. */
   photos: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { ExternalLink, FileText, Lock } from "lucide-react";
+import { ExternalLink, FileText } from "lucide-react";
 import { kindergarten } from "@/config/kindergarten";
 import { useLanguage } from "./providers/LanguageProvider";
 import { SectionHeading } from "./SectionHeading";
@@ -39,7 +39,6 @@ function Folder({ color, tab, className, delay = 0 }: { color: string; tab: stri
 
 export function Documents() {
   const { t } = useLanguage();
-  const url = kindergarten.documentsUrl;
 
   return (
     <section id="documents" aria-labelledby="documents-title" className="section-screen bg-mint-soft">
@@ -68,24 +67,15 @@ export function Documents() {
               <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink bg-mint">
                 <FileText className="h-5 w-5" strokeWidth={2.4} />
               </span>
-              <span className="pt-2">{url ? t.documents.available : t.documents.empty}</span>
+              <span className="pt-2">{t.documents.available}</span>
             </p>
             <div className="mt-5 flex flex-col items-start gap-2">
-              {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer" className="btn-toy bg-sun text-ink">
-                  {t.documents.button}
-                  <ExternalLink className="h-5 w-5" aria-hidden="true" />
-                  <span className="sr-only"> {t.common.newTab}</span>
-                </a>
-              ) : (
-                <button type="button" disabled aria-describedby="documents-hint" className="btn-toy bg-white text-ink">
-                  <Lock className="h-5 w-5" aria-hidden="true" />
-                  {t.documents.button}
-                </button>
-              )}
-              <p id="documents-hint" className="text-sm font-semibold text-ink-soft">
-                {url ? t.documents.opensNewTab : t.documents.disabledHint}
-              </p>
+              <a href={kindergarten.documentsUrl} target="_blank" rel="noopener noreferrer" className="btn-toy bg-sun text-ink">
+                {t.documents.button}
+                <ExternalLink className="h-5 w-5" aria-hidden="true" />
+                <span className="sr-only"> {t.common.newTab}</span>
+              </a>
+              <p className="text-sm font-semibold text-ink-soft">{t.documents.opensNewTab}</p>
             </div>
           </div>
         </div>
