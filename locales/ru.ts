@@ -76,7 +76,7 @@ export const ru: Dictionary = {
       languages: "Обучение на казахском и русском языках",
       groups: ["группа", "группы", "групп"],
       children: ["воспитанник", "воспитанника", "воспитанников"],
-      food: "{n}-разовое питание",
+      food: "Полноценное трёхразовое питание",
       speech: "Логопедические занятия",
       gymnastics: "Гимнастика",
     },
@@ -101,8 +101,8 @@ export const ru: Dictionary = {
       age: "Возраст воспитанников: от 1,5 до 6 лет",
     },
     food: {
-      title: "{n}-разовое питание",
-      subtitle: "В течение дня дети питаются четыре раза.",
+      title: "Полноценное трёхразовое питание",
+      subtitle: "В течение дня дети питаются три раза.",
       meal: "{n}-й приём пищи",
       menuSoon: "Актуальное меню на каждый день недели будет опубликовано в ближайшее время.",
       menuTitle: "Меню на неделю",
@@ -164,7 +164,7 @@ export const ru: Dictionary = {
       },
       {
         title: "Питание",
-        text: "В течение дня дети питаются четыре раза.",
+        text: "Полноценное трёхразовое питание.",
       },
       {
         title: "Игры и развитие",
@@ -290,6 +290,8 @@ export const ru: Dictionary = {
     whatsapp: "WhatsApp",
     instagramLabel: "Instagram",
     instagramOpen: "Открыть страницу в Instagram",
+    tiktokLabel: "TikTok",
+    tiktokOpen: "Открыть профиль в TikTok",
     hoursLabel: "Режим работы",
     hoursWeek: "Понедельник – пятница: {open}–{close}",
     hoursWeekend: "Суббота и воскресенье — выходные",

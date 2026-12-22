@@ -6,7 +6,7 @@ import { kindergarten, twoGisLink, whatsappLink } from "@/config/kindergarten";
 import { fill } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
 import { SectionHeading } from "./SectionHeading";
-import { InstagramIcon, WhatsAppIcon } from "./BrandIcons";
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./BrandIcons";
 import { Cloud, Deco, RainbowArc, Sparkle, Star, ToyCube, Wave } from "./DecorativeShapes";
 
 function InfoRow({
@@ -95,10 +95,12 @@ export function Contacts() {
               </InfoRow>
             </div>
 
-            <InfoRow icon={Clock} label={c.hoursLabel} color="bg-sky">
-              <p className="font-bold leading-snug">{fill(c.hoursWeek, { open, close })}</p>
-              <p className="text-[0.95rem] leading-snug text-ink-soft">{c.hoursWeekend}</p>
-            </InfoRow>
+            <div className="sm:col-span-2">
+              <InfoRow icon={Clock} label={c.hoursLabel} color="bg-sky">
+                <p className="font-bold leading-snug">{fill(c.hoursWeek, { open, close })}</p>
+                <p className="text-[0.95rem] leading-snug text-ink-soft">{c.hoursWeekend}</p>
+              </InfoRow>
+            </div>
 
             <div className="flex gap-3">
               <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink bg-lilac">
@@ -114,6 +116,24 @@ export function Contacts() {
                   aria-label={`${c.instagramOpen}: ${kindergarten.instagram.handle} ${t.common.newTab}`}
                 >
                   {kindergarten.instagram.handle}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink bg-white">
+                <TikTokIcon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-extrabold uppercase tracking-wide text-ink-soft">{c.tiktokLabel}</p>
+                <a
+                  href={kindergarten.tiktok.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-block break-all font-bold underline decoration-bubble decoration-[3px] underline-offset-4 hover:decoration-lilac"
+                  aria-label={`${c.tiktokOpen}: ${kindergarten.tiktok.handle} ${t.common.newTab}`}
+                >
+                  {kindergarten.tiktok.handle}
                 </a>
               </div>
             </div>

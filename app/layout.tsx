@@ -21,7 +21,7 @@ const rubik = Rubik({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const description =
-  "Ясли-детский сад «ТірТор» в посёлке Мухаметжана Туймебаева (Алматинская область): дети от 1,5 до 6 лет, 4 группы, обучение на казахском и русском языках, 4-разовое питание, логопедические занятия и гимнастика.";
+  "Ясли-детский сад «ТірТор» в посёлке Мухаметжана Туймебаева (Алматинская область): дети от 1,5 до 6 лет, 4 группы, обучение на казахском и русском языках, полноценное трёхразовое питание, логопедические занятия и гимнастика.";
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
@@ -73,7 +73,7 @@ const jsonLd = {
       closes: k.hours.close,
     },
   ],
-  sameAs: [k.instagram.url],
+  sameAs: [k.instagram.url, k.tiktok.url],
   availableLanguage: ["kk", "ru"],
 };
 

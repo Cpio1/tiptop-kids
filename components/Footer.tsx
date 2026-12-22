@@ -7,7 +7,7 @@ import { SECTION_IDS } from "@/lib/sections";
 import { fill } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
 import { Logo } from "./Logo";
-import { InstagramIcon, WhatsAppIcon } from "./BrandIcons";
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./BrandIcons";
 import { Star, ToyCube, Wave } from "./DecorativeShapes";
 
 const BUILD_YEAR = new Date().getFullYear();
@@ -40,6 +40,15 @@ export function Footer() {
               className="grid h-11 w-11 place-items-center rounded-xl border-2 border-white/80 bg-white/10 transition-transform hover:-rotate-6 active:scale-90"
             >
               <InstagramIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={kindergarten.tiktok.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.contacts.tiktokOpen} ${t.common.newTab}`}
+              className="grid h-11 w-11 place-items-center rounded-xl border-2 border-white/80 bg-white/10 transition-transform hover:-rotate-6 active:scale-90"
+            >
+              <TikTokIcon className="h-5 w-5" />
             </a>
             <a
               href={whatsappLink(0, t.whatsapp.message)}
@@ -90,6 +99,12 @@ export function Footer() {
               <a href={kindergarten.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white hover:underline">
                 <InstagramIcon className="h-4 w-4" />
                 {kindergarten.instagram.handle}
+              </a>
+            </li>
+            <li>
+              <a href={kindergarten.tiktok.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white hover:underline">
+                <TikTokIcon className="h-4 w-4" />
+                {kindergarten.tiktok.handle}
               </a>
             </li>
             <li className="flex gap-2">

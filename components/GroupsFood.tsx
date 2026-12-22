@@ -216,7 +216,6 @@ function GroupsPanel() {
 
 const MEALS = [
   { items: ["bowl_with_spoon", "glass_of_milk"], bg: "bg-sun", plate: "#FFF1C4" },
-  { items: ["red_apple", "banana"], bg: "bg-bubble", plate: "#FFEAF1" },
   { items: ["pot_of_food", "carrot"], bg: "bg-mint", plate: "#DDF7EA" },
   { items: ["cheese_wedge", "strawberry"], bg: "bg-sky", plate: "#DCF2FD" },
 ];
@@ -231,8 +230,8 @@ function FoodPanel() {
     <div className="grid gap-5 lg:grid-cols-[0.9fr_1.6fr] lg:items-center">
       <div className="card-toy relative overflow-hidden rounded-[1.75rem] bg-tangerine p-5 text-center lg:p-7 lg:text-left">
         <Deco name="broccoli" size={96} rotate={-14} className="absolute -right-2 -top-2 w-14" />
-        <p className="font-display text-[clamp(2rem,min(4vw,7svh),3.2rem)] font-extrabold leading-none">
-          {fill(f.title, { n: kindergarten.stats.mealsPerDay })}
+        <p className="font-display text-[clamp(1.7rem,min(3vw,5.6svh),2.5rem)] font-extrabold leading-tight">
+          {f.title}
         </p>
         <p className="mt-3 font-bold">{f.subtitle}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-1.5 lg:justify-start" role="img" aria-label={f.illustrationsLabel}>
@@ -245,17 +244,17 @@ function FoodPanel() {
       </div>
 
       <div>
-        <ol className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {MEALS.map((meal, i) => (
+        <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {MEALS.slice(0, kindergarten.stats.mealsPerDay).map((meal, i) => (
             <li key={i}>
               <m.div
                 initial={{ opacity: 0, y: 16, rotate: -2 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
                 transition={{ delay: i * 0.06, duration: 0.3 }}
                 whileHover={{ y: -6 }}
-                className={`group card-toy flex h-full flex-col items-center gap-3 rounded-[1.5rem] p-3 pb-4 text-center ${meal.bg}`}
+                className={`group card-toy flex h-full items-center gap-4 rounded-[1.5rem] p-3 sm:flex-col sm:gap-3 sm:pb-4 sm:text-center ${meal.bg}`}
               >
-                <span className="relative grid aspect-square w-[78%] max-w-32 place-items-center rounded-full border-[3px] border-ink shadow-[inset_0_-6px_0_rgba(41,51,77,0.08)]" style={{ background: meal.plate }}>
+                <span className="relative grid aspect-square w-20 shrink-0 place-items-center rounded-full border-[3px] border-ink sm:w-[78%] sm:max-w-36 shadow-[inset_0_-6px_0_rgba(41,51,77,0.08)]" style={{ background: meal.plate }}>
                   <span aria-hidden="true" className="absolute inset-[12%] rounded-full border-2 border-dashed border-ink/25" />
                   <Deco name={meal.items[0]} size={96} className="relative w-[52%] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
                   <Deco name={meal.items[1]} size={64} className="absolute -bottom-1 -right-1 w-[34%] transition-transform duration-300 group-hover:rotate-12" />
@@ -285,7 +284,7 @@ function FoodPanel() {
                 </button>
               ))}
             </div>
-            <ol className="mt-3 grid gap-1 sm:grid-cols-2">
+            <ol className="mt-3 grid gap-1 sm:grid-cols-3">
               {menu[day]?.meals.map((meal, i) => (
                 <li key={i} className="text-sm">
                   <b>{fill(f.meal, { n: i + 1 })}:</b> {meal[locale]}

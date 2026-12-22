@@ -4,7 +4,7 @@ import { m } from "framer-motion";
 import { Blocks, Languages, MessageCircle, PersonStanding, Users, Utensils } from "lucide-react";
 import { kindergarten } from "@/config/kindergarten";
 import { asset } from "@/lib/assets";
-import { fill, plural } from "@/lib/format";
+import { plural } from "@/lib/format";
 import { useLanguage } from "./providers/LanguageProvider";
 import { SectionHeading } from "./SectionHeading";
 import { Arch, Cloud, Deco, Ring, Sparkle, Squiggle, Star, Wave } from "./DecorativeShapes";
@@ -18,7 +18,7 @@ export function About() {
     { icon: Languages, text: c.languages, bg: "bg-sun" },
     { icon: Blocks, text: `${s.groups} ${plural(s.groups, c.groups, locale)}`, bg: "bg-tangerine" },
     { icon: Users, text: `${s.children} ${plural(s.children, c.children, locale)}`, bg: "bg-lilac" },
-    { icon: Utensils, text: fill(c.food, { n: s.mealsPerDay }), bg: "bg-mint" },
+    { icon: Utensils, text: c.food, bg: "bg-mint" },
     { icon: MessageCircle, text: c.speech, bg: "bg-bubble" },
     { icon: PersonStanding, text: c.gymnastics, bg: "bg-white" },
   ];

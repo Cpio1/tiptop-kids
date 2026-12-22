@@ -43,6 +43,11 @@ export const kindergarten = {
     url: "https://www.instagram.com/tiptop_ashibulak/",
   },
 
+  tiktok: {
+    handle: "@tiptop20218",
+    url: "https://www.tiktok.com/@tiptop20218",
+  },
+
   /** Режим работы: понедельник – пятница. Суббота и воскресенье — выходные. */
   hours: {
     open: "07:30",
@@ -57,7 +62,7 @@ export const kindergarten = {
     ageFrom: "1,5",
     ageTo: "6",
     languages: 2,
-    mealsPerDay: 4,
+    mealsPerDay: 3,
   },
 
   /**

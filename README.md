@@ -22,7 +22,7 @@ npm run lint       # ESLint
 
 | Что | Файл |
 | --- | --- |
-| Телефоны, WhatsApp, Instagram, режим работы, статистика, группы | `config/kindergarten.ts` |
+| Телефоны, WhatsApp, Instagram, TikTok, режим работы, статистика, группы | `config/kindergarten.ts` |
 | Ссылка на документы (Google Drive, Облако Mail.ru и т. п.) | `config/kindergarten.ts` → `documentsUrl` |
 | Ссылка или iframe карты 2GIS | `config/kindergarten.ts` → `map.twoGisUrl`, `map.embedUrl` |
 | Меню питания на неделю | `config/kindergarten.ts` → `weeklyMenu` |
@@ -95,7 +95,7 @@ public/         decorations/ (иллюстрации), gallery/, images/, icons/
 
 - Иллюстрации в `public/decorations/` взяты из [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji)
   (лицензия MIT, © Microsoft Corporation) и переведены в WebP.
-- Значок WhatsApp — glyph из [Simple Icons](https://simpleicons.org/) (CC0).
+- Значки WhatsApp и TikTok — glyph из [Simple Icons](https://simpleicons.org/) (CC0).
 - Кубики, звёзды, облака, волны, радуга, папки и схема карты нарисованы в коде (SVG и CSS).
 
 Фотографий детского сада на сайте пока нет. Места под них подготовлены и подписаны.
